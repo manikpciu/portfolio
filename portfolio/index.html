@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manik Mia — Full Stack Developer & ML Researcher</title>
-  <meta name="description" content="Full Stack Developer and Machine Learning Researcher from Chattogram, Bangladesh." />
+  <title>Manik Mia | AI/ML Engineer and Full Stack Developer</title>
+  <meta name="description" content="Manik Mia is an AI/ML engineer and full stack developer in Chattogram, Bangladesh, working on Bangla language technology, computer vision and web applications." />
+  <link rel="canonical" href="https://portfolio-of-manik.vercel.app/" />
+  <meta name="theme-color" content="#041113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://portfolio-of-manik.vercel.app/" />
+  <meta property="og:title" content="Manik Mia | AI/ML Engineer and Full Stack Developer" />
+  <meta property="og:description" content="I work on AI and machine learning, and I build the web apps that put the models to use. See my projects, research and CV." />
+  <meta property="og:image" content="https://portfolio-of-manik.vercel.app/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Manik Mia, AI/ML engineer and full stack developer, beside a glowing character working by the Karnaphuli river at night" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -16,558 +29,283 @@
   <nav class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="#" class="nav-logo">
-        <img src="/src/assets/profile.jpg" alt="MM" class="nav-avatar" />
+        <img src="/src/assets/avatar.webp" alt="" width="34" height="34" class="nav-avatar" />
         Manik<span class="dot"></span>
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#research">Research</a></li>
-        <li><a href="#activities">Activities</a></li>
+        <li><a href="#leadership">Leadership</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
   <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
 </button>
-      <a href="#contact" class="nav-cta">Hire Me</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
+      <a href="#contact" class="nav-cta">Hire me</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-bg">
-      <div class="grid-overlay"></div>
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-    </div>
-    <div class="hero-content">
-      <h1 class="hero-title reveal">
-       Hi, I'm <span class="highlight">Manik&nbsp;Mia</span><br/>
-Full Stack Developer &amp; <em>ML&nbsp;Researcher</em>
-      </h1>
-      <p class="hero-sub reveal">
-  <span class="hero-quote"><b>"I build scalable web applications and intelligent data driven systems from pixel-perfect UIs to robust backends and ML models."</span>
-</p>
-      <div class="hero-actions reveal">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-ghost">Let's Talk →</a>
-      </div>
-      <div class="hero-stats reveal">
-        <div class="stat"><span class="stat-num" data-count="5">0</span>+ <span>Projects</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><span class="stat-num" data-count="1">0</span>+ <span>Years Exp</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><span class="stat-num" data-count="3">0</span>+ <span>Research Papers</span></div>
+  <!-- Every section shares one pinned scene; scrolling walks the character between them -->
+  <div class="journey">
+    <div class="stage-track">
+      <div class="stage">
+        <div class="port" id="port"></div>
+        <div class="scene" id="scene"></div>
+        <div class="veil veil--right" data-veil-right></div>
+        <div class="veil veil--left" data-veil-left></div>
       </div>
     </div>
-    <div class="hero-visual reveal">
-      <div class="avatar-ring">
-        <div class="avatar-img">
-          <img src="/src/assets/profile.jpg" alt="Manik Mia" />
-        </div>
-        <div class="ring ring-1"></div>
-        <div class="ring ring-2"></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ABOUT -->
-  <section class="about section" id="about">
-    <div class="container">
-      <div class="section-label reveal">About Me</div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <h2 class="section-title">Full Stack Developer<br/>& <span class="highlight">ML Researcher</span></h2>
-          <p>
-            I'm a Full Stack Developer and Machine Learning Researcher from Chattogram, Bangladesh with strong experience in Django, React, and data analytics. I'm passionate about building scalable web applications and intelligent data-driven systems.
-          </p>
-          <p>
-            Actively involved in NLP research focusing on sentiment analysis, emotion detection, and low-resource language processing. Currently a final year CSE student with CGPA 3.88.
-          </p>
-          <a href="/src/assets/cv.pdf" class="btn btn-primary" download>Download CV ↓</a>
-        </div>
-        <div class="about-cards reveal">
-          <div class="info-card">
-            <span class="card-icon">🎓</span>
-            <div>
-              <h4>Education</h4>
-              <p>B.Sc. in CSE — PCIU</p>
-              <p>CGPA: 3.88 | Graduating 2026</p>
-            </div>
-          </div>
-          <div class="info-card">
-            <span class="card-icon">🌍</span>
-            <div>
-              <h4>Location</h4>
-              <p>Chattogram, Bangladesh</p>
-              <p>Open to Remote & Relocation</p>
-            </div>
-          </div>
-          <div class="info-card">
-            <span class="card-icon">💼</span>
-            <div>
-              <h4>Experience</h4>
-              <p>Full Stack Web Development</p>
-              <p>Machine Learning Research</p>
-            </div>
-          </div>
-          <div class="info-card">
-            <span class="card-icon">🚀</span>
-            <div>
-              <h4>Focus</h4>
-              <p>Web Apps, NLP & Deep Learning</p>
-            </div>
-          </div>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <h1 class="hero-name"><span>Manik</span> <span>Mia</span></h1>
+        <p class="hero-lede">AI/ML engineer and full stack developer in Chattogram, up late teaching computers to understand Bangla.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">See my projects</a>
+          <a href="/Manik_Mia_CV.pdf" class="btn btn-ghost" download="Manik_Mia_CV.pdf">Download CV</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SKILLS -->
-  <section class="skills section" id="skills">
-    <div class="container">
-      <div class="section-label reveal">Tech Stack</div>
-      <h2 class="section-title reveal">Skills & <span class="highlight">Technologies</span></h2>
-      <div class="skills-grid reveal">
-
-        <div class="skill-category">
-          <h3>Programming Languages</h3>
-          <div class="skill-tags">
-            <span class="tag">Python</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">C</span>
-            <span class="tag">C++</span>
+    <section class="act act--text-right" id="about">
+      <div class="act-sheet">
+        <h2 class="act-title">About me</h2>
+        <div class="about-body">
+          <div class="portrait">
+            <img src="/src/assets/manik-suit.webp" width="760" height="888" decoding="async" alt="Manik Mia in a dark suit and tie" />
+          </div>
+          <div class="about-bio">
+            <p class="about-lead">I work on AI and machine learning, and I build the web apps that put the models to use.</p>
+            <p>My research covers languages most AI tools overlook: identifying Bangla regional dialects, recognising Bangla Sign Language, and reading sentiment in Roman Urdu drama reviews.</p>
+            <p>As a full stack developer I work with Django, Node.js, Express and React.</p>
           </div>
         </div>
-
-        <div class="skill-category">
-          <h3>Frontend</h3>
-          <div class="skill-tags">
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS3</span>
-            <span class="tag">React.js</span>
-            <span class="tag">Tailwind CSS</span>
-            <span class="tag">Bootstrap</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3>Backend</h3>
-          <div class="skill-tags">
-            <span class="tag">Django</span>
-            <span class="tag">REST API</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3>Database</h3>
-          <div class="skill-tags">
-            <span class="tag">MySQL</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">SQL</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3>Machine Learning & AI</h3>
-          <div class="skill-tags">
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">NumPy</span>
-            <span class="tag">Matplotlib</span>
-            <span class="tag">Transformers</span>
-            <span class="tag">Deep Learning</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h3>Tools & Others</h3>
-          <div class="skill-tags">
-            <span class="tag">Git & GitHub</span>
-            <span class="tag">VS Code</span>
-            <span class="tag">Jupyter Notebook</span>
-            <span class="tag">LaTeX</span>
-            <span class="tag">Vercel</span>
-          </div>
-        </div>
-
+        <dl class="about-facts">
+          <div><dt>Education</dt><dd>B.Sc. in Computer Science and Engineering, Port City International University. CGPA 3.88. Final exams completed, thesis defense on 10 January 2027</dd></div>
+          <div><dt>Research</dt><dd>1 published dataset, 2 papers submitted and 1 under review</dd></div>
+          <div><dt>Teaching</dt><dd>Mathematics instructor at two academic care centres, 2023 to 2026</dd></div>
+          <div><dt>Location</dt><dd>Chattogram, Bangladesh. Open to remote work and relocation</dd></div>
+          <div><dt>Languages</dt><dd>Bangla (native), English (working proficiency)</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROJECTS -->
-  <section class="projects section" id="projects">
-    <div class="container">
-      <div class="section-label reveal">My Work</div>
-      <h2 class="section-title reveal">Featured <span class="highlight">Projects</span></h2>
-      <div class="projects-grid">
-
-        <div class="project-card reveal">
-          <div class="project-img">
-            <div class="project-img-placeholder">📄</div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>Django</span><span>MySQL</span><span>HTML/CSS</span>
-            </div>
-            <h3>Student Document Management System</h3>
-            <p>Web-based system for managing and verifying student documents digitally with QR-code verification and authentication.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" class="btn btn-sm">Live Demo ↗</a>
-              <a href="#" target="_blank" class="btn btn-sm btn-outline">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-img">
-            <div class="project-img-placeholder">📚</div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>Django</span><span>SQLite</span><span>Bootstrap</span>
-            </div>
-            <h3>Online Library & Book Review System</h3>
-            <p>Full-stack web app for book management and user reviews with authentication, admin panel, and responsive UI.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" class="btn btn-sm">Live Demo ↗</a>
-              <a href="#" target="_blank" class="btn btn-sm btn-outline">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-img">
-            <div class="project-img-placeholder">💱</div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>Python</span><span>OOP</span><span>CLI</span>
-            </div>
-            <h3>Currency Converter CLI App</h3>
-            <p>Command-line application using OOP concepts with real-time currency conversion logic and modular architecture.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" class="btn btn-sm">Live Demo ↗</a>
-              <a href="#" target="_blank" class="btn btn-sm btn-outline">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-img">
-            <div class="project-img-placeholder">🛒</div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Tailwind</span>
-            </div>
-            <h3>Shopping Cart Web App</h3>
-            <p>Interactive shopping cart with dynamic product management, add-to-cart and price calculation functionality.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" class="btn btn-sm">Live Demo ↗</a>
-              <a href="#" target="_blank" class="btn btn-sm btn-outline">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-img">
-            <div class="project-img-placeholder">🧩</div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>React</span><span>Node.js</span><span>MongoDB</span>
-            </div>
-            <h3>Manik's Portfolio</h3>
-            <p>An elegant and responsive portfolio website showcasing my work, skills and research.</p>
-            <div class="project-links">
-              <a href="https://quiz-master-pro--manikpciu870.replit.app/" target="_blank" class="btn btn-sm">Live Demo ↗</a>
-              <a href="https://github.com/manikpciu" target="_blank" class="btn btn-sm btn-outline">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-
+    <section class="act act--text-left" id="skills">
+      <div class="act-sheet">
+        <h2 class="act-title">What I work with</h2>
+        <dl class="skills">
+          <div class="skills-main"><dt>Machine learning</dt><dd>Python, TensorFlow and Keras, scikit-learn, CNNs, transformer models, transfer learning, model evaluation</dd></div>
+          <div class="skills-main"><dt>Data</dt><dd>Pandas, NumPy, Matplotlib, data collection and preprocessing, feature engineering</dd></div>
+          <div><dt>Backend</dt><dd>Django, Node.js, Express, PHP, REST APIs</dd></div>
+          <div><dt>Frontend</dt><dd>React, JavaScript, HTML, CSS, Tailwind CSS, Bootstrap</dd></div>
+          <div><dt>Databases</dt><dd>SQL, MySQL, SQLite</dd></div>
+          <div><dt>Also</dt><dd>C, C++, Git and GitHub, Jupyter, LaTeX</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- RESEARCH -->
-  <section class="research section" id="research">
-    <div class="container">
-      <div class="section-label reveal">Academic Work</div>
-      <h2 class="section-title reveal">Research & <span class="highlight">Publications</span></h2>
-      <div class="research-grid">
-
-        <div class="research-card reveal">
-          <div class="research-icon">📝</div>
-          <div class="research-body">
-            <span class="research-badge">Under Preparation</span>
-            <h3>Large-Scale Sentiment Analysis of Roman Urdu Pakistani Drama Reviews</h3>
-            <p>Using Machine Learning and Transformer Models for sentiment classification of YouTube drama comments.</p>
-          </div>
-        </div>
-
-        <div class="research-card reveal">
-          <div class="research-icon">🗃️</div>
-          <div class="research-body">
-            <span class="research-badge published">Published — Mendeley Data</span>
-            <h3>PakDramaEcho: A DistilBERT-Labeled Urdu Sentiment Dataset</h3>
-            <p>Built from YouTube drama comments for sentiment classification (Positive, Neutral, Negative).</p>
-          </div>
-        </div>
-
-        <div class="research-card reveal">
-          <div class="research-icon">🔬</div>
-          <div class="research-body">
-            <span class="research-badge ongoing">Ongoing</span>
-            <h3>Emotion Detection using Transfer Learning Models</h3>
-            <p>Applying transformer-based models for emotion detection in text.</p>
-          </div>
-        </div>
-
-        <div class="research-card reveal">
-          <div class="research-icon">🗣️</div>
-          <div class="research-body">
-            <span class="research-badge ongoing">Ongoing</span>
-            <h3>Bengali Local Language Dialect Identification</h3>
-            <p>Using Machine Learning & Transformer Models for identifying Bengali dialects from local language text data.</p>
-          </div>
-        </div>
-
+    <section class="act act--text-right" id="projects">
+      <div class="act-sheet">
+        <h2 class="act-title">Projects</h2>
+        <p class="act-intro">Every project opens its code on GitHub.</p>
+        <h3 class="act-group">AI and machine learning</h3>
+        <ul class="projects">
+            <li class="project project--lead">
+              <p class="project-mark"><strong>4th</strong> place, NBER-PCIU Project Fair 2026</p>
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/Bangla-Regional-Dialect-Detector-Translator" target="_blank" rel="noopener">DialectBridge</a></h4>
+                <p>Detects which of four regional dialects a Bangla sentence is in, then translates it into Standard Bangla and reads it aloud.</p>
+                <p class="project-tech">Python, scikit-learn stacking ensemble, Gemini, Streamlit</p>
+                <a class="project-demo" href="https://bangla-regional-dialect-detector-translator.streamlit.app/" target="_blank" rel="noopener">Open the live demo</a>
+              </div>
+            </li>
+            <li class="project">
+              <p class="project-mark"><strong>99.14%</strong> accuracy on MNIST</p>
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/codealpha_tasks_3" target="_blank" rel="noopener">Handwritten Character Recognition</a></h4>
+                <p>A CNN for digits, plus a CRNN that reads a whole four-digit number at once.</p>
+                <p class="project-tech">Python, Keras, CNN, CRNN with CTC</p>
+              </div>
+            </li>
+            <li class="project">
+              <p class="project-mark"><strong>88%</strong> test accuracy</p>
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/Emotion_detection_using-CNN-Transfer-learning-Model" target="_blank" rel="noopener">Facial Emotion Detection</a></h4>
+                <p>Reads seven emotions from a live camera and compares three models side by side.</p>
+                <p class="project-tech">TensorFlow, OpenCV, MobileNetV2, EfficientNetB0</p>
+              </div>
+            </li>
+            <li class="project">
+              <p class="project-mark"><strong>0.80</strong> ROC-AUC</p>
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/codealpha_tasks_1" target="_blank" rel="noopener">Credit Scoring Model</a></h4>
+                <p>Predicts creditworthiness from 1,000 applicants, with engineered features and cross-validation.</p>
+                <p class="project-tech">scikit-learn, Random Forest</p>
+              </div>
+            </li>
+            <li class="project">
+              <p class="project-mark"><strong>8</strong> emotions, 1,440 clips</p>
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/codealpha_tasks_2" target="_blank" rel="noopener">Speech Emotion Recognition</a></h4>
+                <p>Recognises emotion in recorded speech from MFCC features, with a CNN and a bidirectional LSTM.</p>
+                <p class="project-tech">Python, Keras, librosa</p>
+              </div>
+            </li>
+        </ul>
+        <h3 class="act-group">Web apps and tools</h3>
+        <ul class="projects projects--plain">
+            <li class="project">
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/-UniDocs-by-PCIU" target="_blank" rel="noopener">UniDocs</a></h4>
+                <p>Students submit academic documents online; staff approve or reject them and an email goes out automatically.</p>
+                <p class="project-tech">Node.js, Express, MySQL, JWT</p>
+              </div>
+            </li>
+            <li class="project">
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/online_shopping_cart" target="_blank" rel="noopener">E-Shop</a></h4>
+                <p>A full store: cart, coupons, checkout and orders, with a protected admin panel.</p>
+                <p class="project-tech">Node.js, Express, MySQL, JWT</p>
+              </div>
+            </li>
+            <li class="project">
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/Online-Library_Book-Review-System" target="_blank" rel="noopener">Online Library</a></h4>
+                <p>Book catalogue with reader accounts, reviews and an admin panel.</p>
+                <p class="project-tech">Django, SQLite, Bootstrap</p>
+              </div>
+            </li>
+            <li class="project">
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/online_quiz_system_26" target="_blank" rel="noopener">Online Quiz System</a></h4>
+                <p>Timed exams with scoring, result history and a log of rule violations.</p>
+                <p class="project-tech">PHP, MySQL, JavaScript</p>
+              </div>
+            </li>
+            <li class="project">
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/currency-converter" target="_blank" rel="noopener">Currency Converter</a></h4>
+                <p>Converts currencies from the command line or in the browser.</p>
+                <p class="project-tech">Python, Streamlit</p>
+                <a class="project-demo" href="https://currency-converter-manik.streamlit.app/" target="_blank" rel="noopener">Open the live demo</a>
+              </div>
+            </li>
+            <li class="project">
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/ContactBookCLI1" target="_blank" rel="noopener">Contact Book</a></h4>
+                <p>Stores and searches contacts from the command line.</p>
+                <p class="project-tech">Python</p>
+              </div>
+            </li>
+            <li class="project">
+              <div class="project-text">
+                <h4><a href="https://github.com/manikpciu/Portfolio" target="_blank" rel="noopener">This website</a></h4>
+                <p>The page you are on, with every scene drawn in code.</p>
+                <p class="project-tech">JavaScript, SVG, GSAP, Vite</p>
+              </div>
+            </li>
+        </ul>
       </div>
+    </section>
 
-      <div class="section-label reveal" style="margin-top: 60px;">Certifications</div>
-      <div class="cert-grid reveal">
-        <div class="cert-card">
-          <span>🏅</span>
-          <p>Full Stack Web Development with Python, Django, React — <strong>Ostad (Batch 5)</strong></p>
-        </div>
-        <div class="cert-card">
-          <span>🏅</span>
-          <p>Machine Learning Certification — <strong>Coursera</strong></p>
-        </div>
-        <div class="cert-card">
-          <span>🔄</span>
-          <p>Data Analysis & Visualization — <strong>Ostad (In Progress)</strong></p>
-        </div>
+    <section class="act act--text-left" id="research">
+      <div class="act-sheet">
+        <h2 class="act-title">Research</h2>
+        <p class="act-intro">Natural language processing and computer vision for languages with little training data.</p>
+        <ol class="papers">
+          <li>
+            <p class="paper-status paper-status--done">Published dataset</p>
+            <h3><a href="https://data.mendeley.com/datasets/mh3mws5wns" target="_blank" rel="noopener">PakDramaEcho: A DistilBERT-Labeled Urdu Sentiment Dataset</a></h3>
+            <p>YouTube drama comments labelled positive, neutral or negative. Open on Mendeley Data.</p>
+          </li>
+          <li>
+            <p class="paper-status paper-status--open">Submitted</p>
+            <h3>Bengali Regional Dialect Identification Using Hybrid Feature Extraction and Stacking Ensemble Learning</h3>
+            <p>To ACM Transactions on Asian and Low-Resource Language Information Processing (TALLIP). The research behind DialectBridge.</p>
+          </li>
+          <li>
+            <p class="paper-status paper-status--open">Submitted</p>
+            <h3>Large-Scale Sentiment Analysis of Roman Urdu Pakistani Drama Reviews Using Machine Learning and Transformer Models</h3>
+            <p>To the <a class="paper-venue" href="https://ecce2027.cuet.ac.bd/" target="_blank" rel="noopener">International Conference on Electrical, Computer and Communication Engineering (ECCE 2027)</a>, CUET.</p>
+          </li>
+          <li>
+            <p class="paper-status paper-status--open">Under review</p>
+            <h3>Hybrid CNN-Transformer Feature Fusion for Bangla Sign Language Recognition</h3>
+            <p>Benchmarked on the BDSL49 dataset.</p>
+          </li>
+        </ol>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ACTIVITIES AND LEADERSHIP -->
-  <section class="activities section" id="activities">
-    <div class="container">
-      <div class="section-label reveal">Experience</div>
-      <h2 class="section-title reveal">Activities & <span class="highlight">Leadership</span></h2>
-      <p class="section-sub reveal">Beyond code — leading clubs, coordinating events, and serving the Chattogram community.</p>
-
-      <div class="act-layout">
-        <div class="timeline">
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-header">
-                <h4>ICT Olympiad Bangladesh</h4>
-                <span class="tl-date ongoing">Ongoing</span>
-              </div>
-              <p class="tl-role">Media & Promotion Secretary, Chittagong</p>
-              <p class="tl-desc">Also served as Campus Ambassador Leader. Led promotional campaigns and campus engagement initiatives.</p>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-header">
-                <h4>PCIU Computer Club</h4>
-                <span class="tl-date">2024 – 2025</span>
-              </div>
-              <p class="tl-role">Publicity Editor</p>
-              <p class="tl-desc">Organized technical events and managed communication activities. Previously Event Team Executive (2023–24).</p>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-header">
-                <h4>Leo Club of Chittagong Classic</h4>
-                <span class="tl-date">2025 – 2026</span>
-              </div>
-              <p class="tl-role">Executive Member</p>
-              <p class="tl-desc">Leading club coordination and outreach initiatives.</p>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-header">
-                <h4>Shohojugi Youth Foundation</h4>
-                <span class="tl-date">2017 – Present</span>
-              </div>
-              <p class="tl-role">Senior Vice President</p>
-              <p class="tl-desc">Long-term leadership in youth & community work.</p>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-header">
-                <h4>AZRI Foundation</h4>
-                <span class="tl-date">2022 – 2024</span>
-              </div>
-              <p class="tl-role">Executive Member</p>
-              <p class="tl-desc">Volunteer programs and event coordination.</p>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-header">
-                <h4>PCIU Volunteers</h4>
-                <span class="tl-date ongoing">Ongoing</span>
-              </div>
-              <p class="tl-role">Executive (CSE Department)</p>
-              <p class="tl-desc">Departmental volunteer initiatives and fundraising.</p>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot" style="background: var(--accent2)"></div>
-            <div class="tl-card">
-              <div class="tl-header">
-                <h4>Mathematics Instructor</h4>
-                <span class="tl-date">Professional</span>
-              </div>
-              <p class="tl-role">Prottoy Academic & Admission Care, Genius Academic Care</p>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot" style="background: var(--accent2)"></div>
-            <div class="tl-card">
-              <div class="tl-header">
-                <h4>Online Examiner</h4>
-                <span class="tl-date">Professional</span>
-              </div>
-              <p class="tl-role">Shikho Academy</p>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="act-sidebar">
-
-          <div class="sidebar-card reveal">
-            <h3>🏆 Awards & Honors</h3>
-            <ul class="award-list">
-              <li>Talent Pool Scholarship — Class 5 & 10</li>
-              <li>3rd Position — Best Project (Eco Friendly Mosquito Killer), Inter-College Science Fair, Chattogram 2019</li>
-              <li>Best Fund Organizer — Sharing Happiness 4.0, 5.0, 6.0 — PCIU Volunteers (2024, 2025, 2026)</li>
-              <li>Best Leo Award (2024–25), Leo Club of Chittagong Classic</li>
+    <section class="act act--text-right" id="leadership">
+      <div class="act-sheet">
+        <h2 class="act-title">Leadership and awards</h2>
+        <h3 class="act-group">Leadership</h3>
+        <ul class="rows">
+            <li><strong>ICT Olympiad Bangladesh</strong><span>Media and Promotion Secretary, and Campus Ambassador Leader, Chattogram District</span></li>
+            <li><strong>Leo Club of Chittagong Classic</strong><span>Joint Secretary</span><time>2026–27</time></li>
+            <li><strong>Bashundhara Shuvoshongo</strong><span>Planning and Development Secretary</span><time>2026–27</time></li>
+            <li><strong>Shohojugi Youth Foundation</strong><span>Senior Vice President</span><time>2025–26</time></li>
+            <li><strong>PCIU Computer Club</strong><span>Publicity Editor</span><time>2024–25</time></li>
+        </ul>
+        <h3 class="act-group">Awards</h3>
+        <ul class="rows">
+            <li><strong>4th place, NBER-PCIU Project Fair and Business Idea Contest</strong><span>For the Bangla dialect identification project</span><time>2026</time></li>
+            <li><strong>Best Leo Award</strong><span>Leo Club of Chittagong Classic</span><time>2024–25</time></li>
+            <li><strong>Best Volunteer and Best Fund Organizer</strong><span>Sharing Happiness 4.0, 5.0 and 6.0, PCIU Volunteers</span></li>
+            <li><strong>3rd place, Inter-College Science Fair</strong><span>Eco-friendly mosquito killer</span><time>2019</time></li>
+        </ul>
+        <div class="rows-pair">
+          <div>
+            <h3 class="act-group">Teaching</h3>
+            <ul class="rows">
+            <li><strong>Mathematics Instructor</strong><span>Prottoy Academic &amp; Admission Care, and Genius Academic Care</span><time>2023–26</time></li>
             </ul>
           </div>
-
-          <div class="sidebar-card reveal">
-            <h3>🔬 Research Interests</h3>
-            <div class="hobby-tags">
-              <span>Machine Learning</span>
-              <span>NLP</span>
-              <span>Deep Learning</span>
-              <span>LLMs</span>
-              <span>Data Science</span>
-              <span>AI-driven Web</span>
-            </div>
+          <div>
+            <h3 class="act-group">Certifications</h3>
+            <ul class="rows">
+            <li><strong>Full Stack Web Development with Python, Django and React</strong><span>Ostad, Batch 5</span></li>
+            <li><strong>Machine Learning</strong><span>Coursera, in progress</span></li>
+            <li><strong>Data Analysis and Visualization</strong><span>Ostad, in progress</span></li>
+            </ul>
           </div>
-
-          <div class="sidebar-card reveal">
-            <h3>🌐 Languages</h3>
-            <div class="hobby-tags">
-              <span>Bengali (Native)</span>
-              <span>English (Fluent)</span>
-            </div>
-          </div>
-
-          <div class="sidebar-card reveal">
-            <h3>🎯 Hobbies & Interests</h3>
-            <div class="hobby-tags">
-              <span>Cricket</span>
-              <span>Football</span>
-              <span>Programming Contests</span>
-              <span>Mentoring</span>
-              <span>Event Planning</span>
-            </div>
-          </div>
-
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="contact section" id="contact">
-    <div class="container">
-      <div class="section-label reveal">Get In Touch</div>
-      <h2 class="section-title reveal">Let's work <span class="highlight">together</span></h2>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <p>Have a project in mind or want to collaborate on research? I'd love to hear from you. Drop a message or reach out via social media.</p>
-          <div class="contact-links">
-            <a href="mailto:mohammadmanik2002@gmail.com" class="contact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#EA4335"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-.9.732-1.636 1.636-1.636h.749L12 10.09l9.615-6.269h.749A1.636 1.636 0 0124 5.457z"/></svg>
-              mohammadmanik2002@gmail.com
-            </a>
-            <a href="https://github.com/manikpciu" target="_blank" class="contact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="https://linkedin.com/in/manik-mia" target="_blank" class="contact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://www.facebook.com/mdshahadatislam.manik.3" target="_blank" class="contact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              Facebook
-            </a>
-            <a href="https://www.instagram.com/mohammad_manik_15/" target="_blank" class="contact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="url(#ig)"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f09433"/><stop offset="25%" style="stop-color:#e6683c"/><stop offset="50%" style="stop-color:#dc2743"/><stop offset="75%" style="stop-color:#cc2366"/><stop offset="100%" style="stop-color:#bc1888"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-              Instagram
-            </a>
+    <section class="act act--text-left" id="contact">
+      <div class="act-sheet">
+        <h2 class="act-title">Let's talk</h2>
+        <p class="act-intro">Hiring for an AI/ML or full stack role, or working on Bangla language technology? Write to me.</p>
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/mjyrlnzv" method="POST">
+          <div class="field"><label for="cName">Name</label><input id="cName" name="name" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field field--wide"><label for="cMessage">Message</label><textarea id="cMessage" name="message" rows="4" required></textarea></div>
+          <input class="field-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="contact-send">
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p id="contactStatus" role="status"></p>
           </div>
-        </div>
-        <form class="contact-form reveal" id="contactForm">
-          <div class="form-group">
-            <input type="text" placeholder="Your Name" required />
-          </div>
-          <div class="form-group">
-            <input type="email" placeholder="Your Email" required />
-          </div>
-          <div class="form-group">
-            <textarea placeholder="Your Message" rows="5" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Send Message →</button>
         </form>
+        <p class="contact-mail">Or email <a href="mailto:mohammadmanik2002@gmail.com">mohammadmanik2002@gmail.com</a></p>
+        <div class="contact-links">
+          <a href="https://github.com/manikpciu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="brand-github" d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/manik-mia-0630ab2a2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M2 2h20v20H2z"/><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+          <a href="https://www.facebook.com/mdshahadatislam.manik.3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#0866FF" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a>
+          <a href="https://www.instagram.com/mohammad_manik_15/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig" cx=".3" cy="1.07" r="1.1"><stop offset="0" stop-color="#FFDD55"/><stop offset=".1" stop-color="#FFDD55"/><stop offset=".45" stop-color="#FF543E"/><stop offset=".75" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect width="24" height="24" rx="5.6" fill="url(#ig)"/><g transform="translate(3.9 3.9) scale(.675)"><path fill="#fff" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></g></svg>Instagram</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <p>© 2025 Manik Mia. Built with ❤️ using plain HTML, CSS & JS.</p>
-      <p class="footer-sub">Designed & Developed by Manik Mia</p>
-    </div>
-  </footer>
+  <footer class="footer"><p>© 2026 Manik Mia</p></footer>
 
   <script type="module" src="/src/main.js"></script>
 </body>

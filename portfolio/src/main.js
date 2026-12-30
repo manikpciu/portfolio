@@ -1,106 +1,64 @@
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 40);
-});
+import { initScene } from './scene/index.js';
 
+// ── NAVBAR ──
+const navbar = document.getElementById('navbar');
+const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 const hamburger = document.getElementById('hamburger');
-const navLinks = document.querySelector('.nav-links');
-const navCta = document.querySelector('.nav-cta');
+const navLinks = document.getElementById('navLinks');
+const setMenu = (open) => {
+  navLinks.classList.toggle('is-open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+};
+hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('is-open')));
+navLinks.addEventListener('click', (event) => event.target.closest('a') && setMenu(false));
 
-hamburger?.addEventListener('click', () => {
-  const isOpen = navLinks.style.display === 'flex';
-  navLinks.style.display = isOpen ? 'none' : 'flex';
-  navLinks.style.flexDirection = 'column';
-  navLinks.style.position = 'absolute';
-  navLinks.style.top = 'var(--nav-h)';
-  navLinks.style.left = '0';
-  navLinks.style.right = '0';
-  navLinks.style.background = 'var(--bg)';
-  navLinks.style.padding = '20px 24px';
-  navLinks.style.borderBottom = '1px solid var(--border)';
-  navLinks.style.gap = '16px';
-});
-
-
-const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver(
+// Mark the section currently in the middle of the screen.
+const links = new Map([...navLinks.querySelectorAll('a')].map((a) => [a.getAttribute('href').slice(1), a]));
+const current = new IntersectionObserver(
   (entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, i * 80);
-        revealObserver.unobserve(entry.target);
-      }
-    });
+    entries.forEach(({ target, isIntersecting }) => links.get(target.id)?.classList.toggle('is-current', isIntersecting));
   },
-  { threshold: 0.12 }
+  { rootMargin: '-50% 0px -50% 0px' }
 );
-revealEls.forEach(el => revealObserver.observe(el));
+document.querySelectorAll('.act').forEach((section) => current.observe(section));
 
-
-const countEls = document.querySelectorAll('.stat-num');
-const countObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const el = entry.target;
-      const target = +el.dataset.count;
-      let current = 0;
-      const step = Math.ceil(target / 40);
-      const timer = setInterval(() => {
-        current = Math.min(current + step, target);
-        el.textContent = current;
-        if (current >= target) clearInterval(timer);
-      }, 40);
-      countObserver.unobserve(el);
-    }
-  });
-}, { threshold: 0.5 });
-countEls.forEach(el => countObserver.observe(el));
-
-// ── CONTACT FORM ──────────────────────────────
-// ✏️ Replace this with your actual backend / EmailJS / Formspree endpoint
-const form = document.getElementById('contactForm');
-form?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const btn = form.querySelector('button[type="submit"]');
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-
-  // Simulate success — replace with real API call
-  setTimeout(() => {
-    btn.textContent = '✅ Message Sent!';
-    btn.style.background = '#10b981';
-    form.reset();
-    setTimeout(() => {
-      btn.textContent = 'Send Message →';
-      btn.style.background = '';
-      btn.disabled = false;
-    }, 3000);
-  }, 1500);
-});
-
-// ── SMOOTH SCROLL FOR NAV LINKS ───────────────
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', (e) => {
-    const id = link.getAttribute('href');
-    if (id === '#') return;
-    e.preventDefault();
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
-    // Close mobile menu if open
-    if (navLinks.style.display === 'flex' && window.innerWidth < 768) {
-      navLinks.style.display = 'none';
-    }
-  });
-});
-// DARK / LIGHT MODE TOGGLE
-const themeToggle = document.getElementById('themeToggle');
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'light') document.body.classList.add('light');
-
-themeToggle?.addEventListener('click', () => {
-  document.body.classList.toggle('light');
-  const isLight = document.body.classList.contains('light');
+// ── DARK / LIGHT ──
+if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const isLight = document.body.classList.toggle('light');
   localStorage.setItem('theme', isLight ? 'light' : 'dark');
 });
+
+// ── CONTACT FORM (Formspree) ──
+const form = document.getElementById('contactForm');
+const status = document.getElementById('contactStatus');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Sending';
+  status.textContent = '';
+  status.className = '';
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error(`Formspree answered ${response.status}`);
+    form.reset();
+    status.textContent = 'Message sent. I will reply by email.';
+    status.className = 'is-sent';
+  } catch {
+    status.textContent = 'Your message was not sent. Please try again, or email me directly.';
+    status.className = 'is-failed';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Send message';
+  }
+});
+
+initScene();

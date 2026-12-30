@@ -1,0 +1,377 @@
+/* ── SCENE: the Karnaphuli at Chattogram, by night and by day ── */
+
+.journey {
+  /* character */
+  --c-halo: #2fe0c0;
+  --c-rim: #8ff8e4;
+  --c-b1: #23a693;
+  --c-b2: #167266;
+  --c-b3: #0e4e47;
+  --c-b4: #093833;
+  --c-b5: #072a27;
+  --c-ink: #03110f;
+  --c-eye: #f3fffc;
+  /* light */
+  --warm: #ffb454;
+  --lamp-on: 1;
+  /* river */
+  --sky-top: #030c0f;
+  --sky-low: #0d363b;
+  --hill: #0b2f35;
+  --hill-back: #0e3a40;
+  --moon: #f2fbe9;
+  --cable: #69c9bd;
+  --boat: #0a2a2c;
+  --near: #1f6068;
+  --solid: #051a1f;
+  --box-4: #6d4a22;
+  --water-top: #0f3f46;
+  --water-low: #04141a;
+  /* desk */
+  --desk-a: #0d3133;
+  --desk-b: #08201f;
+  --desk-front: #061716;
+  --desk-edge: #3fbfae;
+  --object: #0a2927;
+  --chair: #123236;
+  --metal: #4d8b88;
+  --table: #14514f;
+  --panel: #0a2628;
+  --thought: #a9f5e6;
+  --line: color-mix(in srgb, var(--text) 18%, transparent);
+  /* quay */
+  --name-top: #e6fffa;
+  --name-low: #6fe9d6;
+  --name-rib: rgba(6, 96, 86, 0.16);
+  --quay-a: #0d3436;
+  --quay-front: #061a1b;
+
+  position: relative;
+}
+
+body.light .journey {
+  --c-halo: transparent;
+  --c-rim: #06423d;
+  --c-b1: #0f7d71;
+  --c-b2: #14907f;
+  --c-b3: #1ea392;
+  --c-b4: #2cb5a3;
+  --c-b5: #3cc4b2;
+  --c-ink: #08302d;
+  --c-eye: #ffffff;
+  --warm: #e08a1e;
+  --lamp-on: 0;
+  --sky-top: #bfe0e4;
+  --sky-low: #f6efe0;
+  --hill: #8fbfae;
+  --hill-back: #b3d6cb;
+  --moon: #fff1c4;
+  --cable: #2f7277;
+  --boat: #7a4f28;
+  --near: #4f8a90;
+  --solid: #3d757c;
+  --box-4: #dc9a4a;
+  --water-top: #a3cdd0;
+  --water-low: #d3e7e4;
+  --desk-a: #e2d3b8;
+  --desk-b: #d3c0a0;
+  --desk-front: #bfa984;
+  --desk-edge: #7d6844;
+  --object: #f7f3ea;
+  --chair: #37474d;
+  --metal: #6d8486;
+  --table: #c89a5e;
+  --panel: #e9d8ba;
+  --thought: #0b6a60;
+  --name-top: #0c6f65;
+  --name-low: #064640;
+  --name-rib: rgba(255, 255, 255, 0.09);
+  --quay-a: #cfdcd6;
+  --quay-front: #9db5b0;
+}
+
+/* ── Layers ── */
+/* The stage stays pinned while the sections scroll over it. */
+.stage-track { position: absolute; inset: 0; pointer-events: none; }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  contain: strict;
+  background: linear-gradient(var(--sky-top), var(--sky-low) 66%);
+}
+.port, .veil, .scene { position: absolute; pointer-events: none; }
+.port, .veil { inset: 0; }
+.port svg { width: 100%; height: 100%; display: block; }
+.port::after {
+  content: '';
+  position: absolute;
+  inset: 0 38% 0 0;
+  background: linear-gradient(90deg, var(--sky-top) 6%, transparent);
+  opacity: 0.78;
+}
+/* Quiets the skyline and quay behind the text, on whichever side it sits */
+.veil { opacity: 0; will-change: opacity; }
+.veil--right { background: linear-gradient(270deg, var(--sky-top) 56%, transparent 70%); }
+.veil--left { background: linear-gradient(90deg, var(--sky-top) 56%, transparent 70%); }
+.scene {
+  right: max(-20px, calc(50vw - 760px));
+  bottom: -5svh;
+  width: min(62vw, 118svh, 1000px);
+}
+.scene { aspect-ratio: 900 / 760; }
+.scene svg { display: block; overflow: visible; }
+.s-defs { position: absolute; }
+/* Each layer has no size of its own; its drawing is placed around the layer's origin */
+.s-layer { position: absolute; top: 0; left: 0; width: 100%; height: 0; transform-origin: 0 0; will-change: transform; }
+.s-layer > svg { height: auto; }
+.s-full { width: 100%; }
+
+.hero { position: relative; z-index: 1; }
+/* Scroll distance for the walk */
+.hero::after { content: ''; display: block; height: 110svh; }
+
+/* ── Copy ── */
+.hero-copy {
+  min-height: max(640px, 100svh);
+  max-width: 77.5rem;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 9svh) 24px 90px;
+}
+.hero-name {
+  font-family: 'Big Shoulders', Impact, sans-serif;
+  font-weight: 800;
+  font-size: clamp(6rem, min(15vw, 25svh), 15rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  filter: drop-shadow(0 0 0.1em rgba(47, 224, 192, 0.34));
+}
+/* Solid, easy-to-read letters with only a faint pressed-steel ribbing. */
+.hero-name span {
+  display: block;
+  width: fit-content;
+  padding-right: 0.03em;
+  color: transparent;
+  background-image:
+    repeating-linear-gradient(90deg, var(--name-rib) 0 0.016em, transparent 0.016em 0.07em),
+    linear-gradient(var(--name-top) 25%, var(--name-low) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hero-lede {
+  max-width: 27rem;
+  margin-top: 28px;
+  font-size: 1.3rem;
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.hero .btn-ghost { border-color: color-mix(in srgb, var(--text) 38%, transparent); }
+.hero .btn-ghost:hover { border-color: var(--accent); }
+body.light .hero-name { filter: none; }
+
+/* Opening: the name flickers on like a lamp, then the text follows. Plain CSS, so it never waits
+   for the script. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name { animation: switch-on 0.55s linear 0.1s backwards; }
+  .hero-lede { animation: rise 0.5s ease-out 0.2s backwards; }
+  .hero-actions { animation: rise 0.5s ease-out 0.28s backwards; }
+}
+@keyframes switch-on { 0% { opacity: 0; } 33% { opacity: 0.8; } 66% { opacity: 0.25; } 100% { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* ── Character ── */
+.c-canvas { display: block; }
+.c-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.c-hair { fill: var(--c-ink); stroke: var(--c-rim); stroke-width: 3; stroke-linejoin: round; }
+.c-strand { fill: none; stroke: var(--c-b1); stroke-width: 2.5; stroke-linecap: round; }
+.c-beard { fill: var(--c-ink); stroke: var(--c-b1); stroke-width: 2; }
+.c-mouth { fill: none; stroke: var(--c-rim); stroke-width: 4; stroke-linecap: round; }
+.c-brow { fill: none; stroke: var(--c-ink); stroke-width: 8; stroke-linecap: round; }
+.c-eye { fill: var(--c-eye); }
+.c-eye-glow { fill: var(--c-eye); opacity: 0.16; }
+
+.c-nape { fill: var(--c-ink); stroke: var(--c-b1); stroke-width: 2; }
+.c-near-ear { fill: var(--c-b3); stroke: var(--c-rim); stroke-width: 3; stroke-linecap: round; }
+
+/* ── Quay deck ── */
+.k-top { fill: var(--quay-a); }
+.k-front { fill: var(--quay-front); }
+.k-edge { stroke: var(--desk-edge); stroke-width: 2; opacity: 0.55; }
+.k-seam { fill: none; stroke: var(--quay-front); stroke-width: 2.5; }
+.k-bollard { fill: var(--object); stroke: var(--desk-edge); stroke-width: 3; stroke-linejoin: round; }
+
+.k-chair { fill: var(--chair); stroke: var(--desk-edge); stroke-width: 3; stroke-linejoin: round; }
+.k-mesh { fill: none; stroke: var(--desk-edge); stroke-width: 2; opacity: 0.35; }
+.k-metal { fill: none; stroke: var(--metal); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.k-wheel { fill: var(--chair); stroke: var(--metal); stroke-width: 4; }
+.k-table { fill: var(--table); stroke: var(--desk-edge); stroke-width: 2.5; }
+.k-panel { fill: var(--panel); stroke: var(--desk-edge); stroke-width: 2; }
+.k-panel-line { fill: none; stroke: var(--desk-edge); stroke-width: 2; opacity: 0.55; }
+.k-screen { fill: #04181a; stroke: var(--metal); stroke-width: 6; }
+.k-code { fill: none; stroke-width: 5; stroke-linecap: round; }
+.k-code-a { stroke: #ffb454; }
+.k-code-b { stroke: #5fd9c6; }
+.k-bars { fill: #35e0c2; }
+.k-page { fill: #f4fbf8; stroke: #7fa7a1; stroke-width: 2; stroke-linejoin: round; }
+.k-page-line { fill: none; stroke: #6c918b; stroke-width: 2.5; stroke-linecap: round; }
+.k-books rect { stroke: var(--c-ink); stroke-width: 2; }
+.k-book-1 { fill: #1e8a7c; }
+.k-book-2 { fill: #d98d33; }
+.k-book-3 { fill: #d8ebe6; }
+.k-glass { fill: none; stroke: var(--desk-edge); stroke-width: 2.5; stroke-linejoin: round; }
+
+/* ── Held things ── */
+.h-shine { fill: url(#dScreen); }
+.h-phone { fill: #0a1f20; stroke: #d9fff6; stroke-width: 3.5; }
+.h-screen { fill: #effbf8; }
+.h-post { fill: #1b8f80; }
+.h-graph { fill: none; stroke: #ffc25c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.h-text { fill: none; stroke: #7fa7a1; stroke-width: 4; stroke-linecap: round; }
+.h-pen { fill: none; stroke: var(--warm); stroke-width: 9; stroke-linecap: round; }
+.h-nib { fill: none; stroke: #f4fbf8; stroke-width: 5; stroke-linecap: round; }
+.h-gold { fill: #ffc25c; stroke: #8a5510; stroke-width: 3; stroke-linejoin: round; }
+.h-handle { fill: none; stroke: #ffc25c; stroke-width: 9; stroke-linecap: round; }
+.h-base { fill: #7b4a1c; stroke: #ffc25c; stroke-width: 3; stroke-linejoin: round; }
+.h-star { fill: #fff6dc; }
+.h-spark { fill: #ffe3a6; }
+body.light .h-spark { fill: #c97a12; }
+.h-ribbon { fill: none; stroke: #e2694c; stroke-width: 15; stroke-linejoin: round; }
+.t-thought text { font: 700 54px 'Big Shoulders', 'Nirmala UI', 'Noto Sans Bengali', sans-serif; text-anchor: middle; fill: var(--thought); }
+.t-thought .t-alt { fill: var(--warm); }
+.t-cloud { fill: var(--object); stroke: var(--thought); stroke-width: 3; }
+.t-link { fill: none; stroke: var(--thought); stroke-width: 1.8; opacity: 0.7; }
+.t-node { fill: none; stroke: var(--warm); stroke-width: 13; stroke-linecap: round; }
+
+/* ── River ── */
+.p-stars { fill: #dffbf5; }
+.p-skyglow { stop-color: var(--near); }
+.p-moon { fill: var(--moon); }
+.p-moonstop { stop-color: var(--moon); }
+.p-moon-mark { fill: var(--near); opacity: 0.2; }
+.p-hill { fill: var(--hill); }
+.p-hill-back { fill: var(--hill-back); }
+.p-city { fill: var(--solid); stroke: var(--near); stroke-width: 0.8; }
+.p-light, .p-lantern, .p-headlight { fill: var(--warm); }
+.p-beacon { fill: #ff8f6b; }
+.p-cable { fill: none; stroke: var(--cable); stroke-width: 1.3; opacity: 0.8; }
+.p-pylon { fill: var(--near); stroke: var(--cable); stroke-width: 1; }
+.p-post { stroke: var(--near); stroke-width: 1.4; }
+.p-road { fill: none; stroke: var(--near); stroke-width: 9; }
+.p-road-light { fill: none; stroke: var(--cable); stroke-width: 1.6; transform: translateY(-4px); }
+.p-car-body { fill: var(--cable); }
+.p-water-top { stop-color: var(--water-top); }
+.p-water-low { stop-color: var(--water-low); }
+.p-glint { stop-color: var(--warm); }
+.p-shore { stroke: var(--near); stroke-width: 1.5; }
+.p-moonpath { fill: var(--moon); opacity: 0.5; }
+.p-hull { fill: var(--boat); stroke: var(--cable); stroke-width: 2.5; stroke-linejoin: round; }
+.p-hood { fill: var(--box-4); stroke: var(--warm); stroke-width: 2; }
+.p-hood-rib { fill: none; stroke: var(--warm); stroke-width: 1.4; opacity: 0.6; }
+.p-man { fill: none; stroke: var(--cable); stroke-width: 7; stroke-linecap: round; }
+.p-man-head { fill: var(--cable); }
+.p-oar { stroke: var(--cable); stroke-width: 2.5; stroke-linecap: round; }
+.p-lantern-pole { stroke: var(--cable); stroke-width: 2; }
+.p-lantern-glow { fill: url(#pReflect); }
+body.light .p-stars, body.light .p-moon-mark, body.light .p-lantern-glow, body.light .p-beacon { visibility: hidden; }
+body.light .p-light { opacity: 0.45; }
+
+/* The view moves as whole layers, so the browser slides them instead of redrawing them */
+[data-pan], [data-depth], .p-shimmer, .p-glitter, .p-boat, .p-car { will-change: transform; }
+.p-car { transform-box: view-box; transform-origin: 805px 19494px; transform: rotate(-3deg); }
+.p-shimmer { transform-box: fill-box; transform-origin: 50% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .p-shimmer { animation: shimmer 2.6s ease-in-out infinite alternate; }
+  .p-shimmer:nth-of-type(2n) { animation-duration: 3.3s; animation-delay: -1.7s; }
+  .p-glitter { animation: glitter 3.1s ease-in-out infinite alternate; }
+  .p-glitter-2 { animation-duration: 2.3s; animation-delay: -1.4s; }
+  [data-steam] { animation: steam 3.4s linear infinite backwards; }
+  [data-steam]:nth-of-type(2n) { animation-delay: 1.5s; }
+  [data-screen] { animation: screen 1.7s ease-in-out infinite alternate; }
+  .p-boat { animation: bob 4.6s ease-in-out infinite alternate; }
+  .p-boat-far { animation-duration: 3.8s; animation-delay: -2s; }
+  .p-car { animation: cross 24s linear infinite; }
+  .p-car-2 { animation-duration: 29s; animation-delay: -11s; animation-direction: reverse; }
+  .p-car-3 { animation-duration: 34s; animation-delay: -19s; }
+}
+@keyframes steam { from { transform: translateY(10px); opacity: 0; } 50% { opacity: 0.75; } to { transform: translateY(-20px); opacity: 0; } }
+@keyframes screen { to { opacity: 0.72; } }
+@keyframes shimmer { to { transform: scaleY(0.55); opacity: 0.45; } }
+@keyframes glitter { from { transform: translateX(-5px); } to { transform: translateX(6px); opacity: 0.45; } }
+@keyframes bob { from { transform: translate(-7px, 1.5px) rotate(-1.2deg); } to { transform: translate(9px, -1.5px) rotate(1.4deg); } }
+@keyframes cross { to { transform: rotate(3deg); } }
+
+/* ── Desk ── */
+.d-aura { stop-color: var(--c-halo); }
+.d-top-a { stop-color: var(--desk-a); }
+.d-top-b { stop-color: var(--desk-b); }
+.d-front-a { stop-color: var(--desk-front); }
+.d-front-b { stop-color: var(--bg); }
+.d-edge { stroke: var(--desk-edge); stroke-width: 2; opacity: 0.8; }
+.d-edge-soft { opacity: 0.22; }
+.d-warm { stop-color: var(--warm); }
+.d-screen { stop-color: #5ff0d8; }
+.d-lid-a { stop-color: var(--c-b3); }
+.d-lid-b { stop-color: var(--c-b5); }
+.d-lid { fill: url(#dLid); stroke: var(--c-rim); stroke-width: 3; }
+.d-glow { fill: none; stroke: var(--c-halo); stroke-width: 14; opacity: 0.16; }
+.d-base { fill: var(--c-b4); stroke: var(--c-rim); stroke-width: 2; }
+.d-logo { fill: none; stroke: var(--c-rim); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.d-shadow { fill: #000; opacity: 0.28; }
+.d-object { fill: var(--object); stroke: var(--desk-edge); stroke-width: 2.5; stroke-linejoin: round; }
+.d-time, .d-place { font-family: 'Big Shoulders', Impact, sans-serif; font-weight: 700; }
+.d-time { fill: var(--warm); font-size: 32px; letter-spacing: 1px; }
+.d-place { fill: var(--text); font-size: 14px; letter-spacing: 2px; }
+.d-tea { fill: var(--warm); opacity: 0.85; }
+.d-glass { fill: none; }
+.d-shine { fill: none; stroke: #fff; stroke-width: 2.5; opacity: 0.4; stroke-linecap: round; }
+.d-steam path { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.d-arm { fill: none; stroke: var(--desk-edge); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.d-joint { fill: var(--object); stroke: var(--desk-edge); stroke-width: 3; }
+.d-shade { fill: color-mix(in srgb, var(--warm) 34%, var(--object)); stroke: var(--warm); stroke-width: 3; stroke-linejoin: round; }
+.d-bulb { fill: #fff0d2; }
+body.light [data-lamp-light], body.light .d-bulb, body.light [data-aura] { visibility: hidden; }
+body.light .d-lid-a { stop-color: #ffffff; }
+body.light .d-lid-b { stop-color: #d9e6e3; }
+body.light .d-base { fill: #c9dad6; }
+body.light .d-time { fill: #a35a08; }
+body.light .c-mouth { stroke: #d6fff6; }
+body.light .port::after { opacity: 0.9; }
+
+/* ── Small screens: name on top, character below ── */
+@media (max-width: 860px) {
+  .hero-copy { min-height: 100svh; padding: calc(var(--nav-h) + 20px) 24px 0; }
+  .hero-name { font-size: clamp(3.9rem, 20.5vw, 9rem); }
+  .hero-name span { display: inline-block; }
+  .hero-lede { margin-top: 16px; font-size: 1.08rem; }
+  .hero-actions { margin-top: 20px; gap: 10px; }
+  .hero .btn { padding-inline: 22px; }
+  .scene {
+    right: auto;
+    left: 50%;
+    bottom: 0;
+    width: min(116vw, 60svh);
+    transform: translateX(-50%);
+  }
+  .port::after { inset: 0; background: linear-gradient(var(--sky-top) 20%, transparent 66%); }
+  .veil { display: none; }
+  .p-moon-place { transform: translate(34px, 262px); }
+}
+
+/* Short, wide screens such as small laptops */
+/* Wide, low windows crop the top of the sky, so the moon hangs lower */
+@media (min-width: 861px) and (min-aspect-ratio: 9/5) {
+  .p-moon-place { transform: translate(-84px, 92px); }
+}
+@media (min-width: 861px) and (max-height: 820px) {
+  .hero-copy { min-height: 100svh; padding-top: calc(var(--nav-h) + 14px); padding-bottom: 40px; }
+  .hero-name { font-size: clamp(6rem, min(15vw, 22svh), 15rem); }
+  .hero-lede { margin-top: 18px; }
+  .hero-actions { margin-top: 20px; }
+}
+
+@media (max-width: 400px) {
+  .hero .btn { padding-inline: 16px; font-size: 0.9rem; }
+}
